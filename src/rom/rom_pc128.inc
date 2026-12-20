@@ -1,22 +1,22 @@
 // The Olivetti Prodest PC128 is a rebranded MO6 computer.
 
-// Patch for the "BASIC 1/Monitor" part of the ROM
+// Patch for the "BASIC 1/Monitor" part of the ROM (from DCMOTO)
 int pc128_basic1_patch[] =
 {
     2,0x7000,0x034c,0x20,0x76,      //detection vitesse cassette
     1,0x7000,0x03c5,0x4f,           //lecture octet cassette
     1,0x7000,0x03cd,0x7e,           //LEAS -$02,S
-    3,0x7000,0x03fd,0x11,0xf0,0x39, //lecture bit cassette
-    3,0x7000,0x0415,0x11,0xf1,0x39, //lecture octet cassette
-    3,0x7000,0x0482,0x11,0xf2,0x39, //ecriture octet cassette
-    3,0x7000,0x082a,0x11,0xf7,0x39, //coordonnees crayon
+    3,0x7000,0x03fd,0x11,0xec,0x39, //lecture bit cassette
+    3,0x7000,0x0415,0x11,0xed,0x39, //lecture octet cassette
+    3,0x7000,0x0482,0x11,0xee,0x39, //ecriture octet cassette
+    3,0x7000,0x082a,0x11,0xff,0x39, //coordonnees crayon
     3,0x7000,0x09d2,0x11,0xfa,0x39, //interface communication
     3,0x7000,0x0ce2,0x11,0xf9,0x39, //clic souris
     3,0x7000,0x0cf7,0x11,0xf8,0x39, //coordonnees souris
     0                               //fin du patch
 };
 
-// Patch for the "BASIC 128" part of the ROM
+// Patch for the "BASIC 128" part of the ROM (from DCMOTO)
 int pc128_basic128_patch[] =
 {
     0                               //fin du patch

@@ -3,28 +3,28 @@
 // - the system monitor (4ko), mapped in memory at F000-FFFF.
 // When the floppy disk driver controller CD90-640 is plugged, its monitor rom (2ko) is mapped in memory at A000-A7BF.
 
-// Patch for the "BASIC" part of the ROM (12ko) (from DCMO5)
+// Patch for the "BASIC" part of the ROM (12ko) (from DCMOTO)
 int mo5_v2_basic_patch[] = { 0 };
 
-// Patch for the "monitor" part of the ROM (4ko) (from DCMO5)
+// Patch for the "monitor" part of the ROM (4ko) (from DCMOTO)
 int mo5_v2_monitor_patch[] =
 {
-    2,0x0000,0x0168,0x41,0x39,      //lecture bit cassette
-    2,0x0000,0x0181,0x42,0x39,      //lecture octet cassette
-    2,0x0000,0x01af,0x45,0x39,      //ecriture octet cassette
-    2,0x0000,0x0548,0x4b,0x39,      //coordonnees crayon
-    2,0x0000,0x0713,0x51,0x39,      //interface communication
+    3,0x0000,0x0168,0x11,0xec,0x39, //lecture bit cassette
+    3,0x0000,0x0181,0x11,0xed,0x39, //lecture octet cassette
+    3,0x0000,0x01af,0x11,0xee,0x39, //ecriture octet cassette
+    3,0x0000,0x0548,0x11,0xff,0x39, //coordonnees crayon
+    3,0x0000,0x0713,0x11,0xfa,0x39, //interface communication
     0                               //fin du patch
 };
 
-// Patch for the monitor of the floppy disk drive controller (2ko)
+// Patch for the monitor of the floppy disk drive controller (2ko) (from DCMOTO)
 int cd90_640_patch[] =
 {
-    1,0x0000,0x012e,0x39,           //reset du controleur
-    2,0x0000,0x017d,0x15,0x39,      //ecriture d'un secteur
-    2,0x0000,0x0202,0x14,0x39,      //lecture d'un secteur
+    3,0x0000,0x012e,0x11,0xf3,0x39, //reset du controleur
+    3,0x0000,0x017d,0x11,0xf2,0x39, //ecriture d'un secteur
+    3,0x0000,0x0202,0x11,0xf5,0x39, //lecture d'un secteur
     1,0x0000,0x030c,0x39,
-    2,0x0000,0x032c,0x18,0x39,      //formatage disquette
+    3,0x0000,0x032c,0x11,0xf4,0x39, //formatage disquette
     0                               //fin du patch
 };
 

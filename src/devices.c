@@ -149,6 +149,8 @@ static void Readsector(void)
   }
   i = ((Mgetc(p0+0x4f) & 0xff) << 8) + (Mgetc(p0+0x50) & 0xff);
   for (j = 0; j < SECTOR_SIZE; j++) Mputc(i++, buffer[j]);
+  // Reset Carry bit on read success
+  CC &= 0xfe;
 }
 
 // Floppy drive: Write a sector.
@@ -184,6 +186,8 @@ static void Writesector(void)
     int errcode = sap_writeSector(&sap, p, s, buffer);
     if (errcode != DISK_NO_ERROR) {Diskerror(errcode); return;}
   }
+  // Reset Carry bit on write success
+  CC &= 0xfe;
 }
 
 // Format a floppy disk.
@@ -382,29 +386,24 @@ static void Readpenxy(int device)
 
 void RunIoOpcode(int opcode)
 {
-  // dcmoto uses "new" illegal opcode values (0x11xx) compared to DCTO8D/DCTO9P/DCMO5.
+  // dcmoto uses "illegal" opcode values (0x11xx) to patch the ROMs and implement some I/O operations.
   // In particular, the "illegal" 0x11f1 opcode has been found in some tape files (*.k7).
   // It was certainly a patch made by Daniel Coulom to workaround some tape protections.
-  // Here we support both the "old" (DCTO8D/DCTO9P/DCMO5) and "new" (dcmoto) "illegal" opcodes.
   switch(opcode)
   {
-    case 0x14: Readsector(); break;      // read floppy sector
-    case 0x15: Writesector(); break;     // write floppy sector
-    case 0x18: Formatdisk(); break;      // format floppy
-    case 0x11f0:
-    case 0x41: ReadBitTape(); break;     // read tape bit
-    case 0x11f1:
-    case 0x42: ReadByteTape(); break;    // read tape byte
-    case 0x11f2:
-    case 0x45: WriteByteTape(); break;   // write tape byte
-    case 0x11f7:
-    case 0x4b: Readpenxy(0); break;      // read light pen position
-    case 0x11f8:
-    case 0x4e: Readpenxy(1); break;      // read mouse position
-    case 0x11fa:
-    case 0x51: Print(); break;           // print a character
-    case 0x11f9:
-    case 0x52: Readmousebutton(); break; // test mouse click
+    case 0x11f0: ReadBitTape(); break;     // read tape bit
+    case 0x11f1: ReadByteTape(); break;    // read tape byte
+    case 0x11f2: Writesector(); break;     // write floppy sector
+    case 0x11f3: break;                    // no-op
+    case 0x11f4: Formatdisk(); break;      // format floppy
+    case 0x11f5: Readsector(); break;      // read floppy sector
+    case 0x11f8: Readpenxy(1); break;      // read mouse position
+    case 0x11f9: Readmousebutton(); break; // test mouse click
+    case 0x11fa: Print(); break;           // comm interface => print a character
+    case 0x11ff: Readpenxy(0); break;      // read light pen position
+    case 0x11ec: ReadBitTape(); break;     // read tape bit
+    case 0x11ed: ReadByteTape(); break;    // read tape byte
+    case 0x11ee: WriteByteTape(); break;   // write tape byte
     default:
 #ifdef THEODORE_DASM
       debugger_illegal_opcode();
