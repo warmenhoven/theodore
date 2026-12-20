@@ -4,17 +4,18 @@ Features
 --------
 * Add support for swapping media (floppy disks, tapes, cartridges) at runtime through the libretro disk control interface. Multi-disk / multi-tape games can be loaded with m3u playlists.
 * [#38](https://github.com/Zlika/theodore/issues/38): Add support for games needing several media types at the same time (e.g. a Memo7 cartridge plus a tape): the machine now has one slot per media type and an m3u playlist can mix cartridge, tape and floppy files.
-* Add a non-regression test suite (Linux only): run "python3 tests/run_tests.py" or let the CI job run it.
-* [49](https://github.com/Zlika/theodore/pull/49) Use libretro VFS (Virtual File System) interface for file access to be compatible with Android SAF (Storage Access Framework).
+* [#49](https://github.com/Zlika/theodore/pull/49) Use libretro VFS (Virtual File System) interface for file access to be compatible with Android SAF (Storage Access Framework).
 
 Bug fixes
 --------
 * [#32](https://github.com/Zlika/theodore/issues/32): Fix wrong 6846 timer IRQ frequency (raster effects were scrolling and sound frequency was wrong).
+* [#40](https://github.com/Zlika/theodore/issues/40): Fix running game 'La Geste d'Artillac' (clear Carry bit of CC register on read/write sector success + update ROM patches based on dcmoto).
 
 Build infrastructure
 --------------------
 * Replaced src/libretro-common directory with a git submodule pointing towards https://github.com/libretro/libretro-common/.
 * Fix Windows CI job.
+* Add a non-regression test suite (Linux only): run "python3 tests/run_tests.py" or let the CI job run it.
 
 Release 3.2 (2026/08/11)
 ===========
