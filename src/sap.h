@@ -40,10 +40,10 @@ typedef enum
   // Data error: sector ID is correct
   // but data cannot be read or incorrect checksum
   DISK_DATA_ERROR = 8,
+  // No disk in drive
+  DISK_NO_DISK_ERROR = 16,
   // I/O error
   DISK_IO_ERROR = 52,
-  // No disk in drive
-  DISK_NO_DISK_ERROR = 70,
   // Floppy is write protected
   DISK_WRITE_PROTECTION_ERROR = 71
 } DiskErrCode;
