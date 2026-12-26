@@ -884,7 +884,7 @@ static void MputTo(unsigned short a, char c)
         case 0xe7cf: port[0x0f] = c; return; //registre controle action - musique
         case 0xe7d0: port[0x10] = c; return; //save the value written to know if an
                                              //intelligent function of the floppy controller is used
-        case 0xe7d8: return;
+        case 0xe7d8: port[0x18] = c; return; //selection of floppy drive, side and density
         case 0xe7da: Palettecolor(c); return;
         case 0xe7db: port[0x1b] = c & 0x1f; return;
         case 0xe7dc: selectVideomode(c); return;
